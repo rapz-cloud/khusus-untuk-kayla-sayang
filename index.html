@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesann kuuu untukkk muuu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path fill="%23ff6b8b" opacity="0.1" d="M50,20 Q60,10 70,20 T90,20 T100,40 Q90,50 80,40 T60,40 T50,60 Q40,50 30,60 T10,60 T0,40 Q10,30 20,40 T40,40 T50,20 Z"/></svg>');
+            background-size: 200px;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+            padding: 30px;
+            border: 2px solid #ff6b8b;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px dashed #ff6b8b;
+        }
+
+        .header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #ff6b8b;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .heart-icon {
+            color: #ff6b8b;
+            font-size: 1.5rem;
+            margin: 0 5px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .input-section {
+            background-color: #fff9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(255, 107, 139, 0.1);
+            border: 1px solid #ffd1dc;
+        }
+
+        .input-section label {
+            display: block;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            color: #ff6b8b;
+            font-weight: 500;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-container input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #ffd1dc;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .input-container input:focus {
+            border-color: #ff6b8b;
+            box-shadow: 0 0 0 3px rgba(255, 107, 139, 0.2);
+        }
+
+        .input-container button {
+            background-color: #ff6b8b;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 0 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .input-container button:hover {
+            background-color: #ff4b6e;
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(255, 107, 139, 0.3);
+        }
+
+        .message-section {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .message-box {
+            background: linear-gradient(135deg, #fff5f7 0%, #fff 100%);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border: 1px solid #ffd1dc;
+            min-height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .greeting {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ff6b8b;
+            margin-bottom: 30px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s;
+        }
+
+        .message-content {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .message-line {
+            margin-bottom: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s;
+        }
+
+        .message-line.code {
+            font-family: monospace;
+            background-color: #f8f8f8;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ff6b8b;
+            color: #333;
+        }
+
+        .message-line.heart {
+            color: #ff6b8b;
+            text-align: center;
+            font-size: 1.4rem;
+            font-weight: 500;
+        }
+
+        .signature {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px dashed #ffd1dc;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #ff6b8b;
+            opacity: 0;
+            transition: all 1s;
+        }
+
+        .python-code {
+            background-color: #1e1e1e;
+            color: #f8f8f8;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            overflow-x: auto;
+        }
+
+        .python-code .keyword { color: #569cd6; }
+        .python-code .string { color: #ce9178; }
+        .python-code .function { color: #dcdcaa; }
+        .python-code .comment { color: #6a9955; }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .controls button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .controls button i {
+            font-size: 1.2rem;
+        }
+
+        .play-btn {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .play-btn:hover {
+            background-color: #3d8b40;
+            transform: translateY(-3px);
+        }
+
+        .reset-btn {
+            background-color: #ff9800;
+            color: white;
+        }
+
+        .reset-btn:hover {
+            background-color: #e68900;
+            transform: translateY(-3px);
+        }
+
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: #ff6b8b;
+            font-size: 1.5rem;
+            opacity: 0;
+            animation: float 8s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Alert Custom */
+        .custom-alert {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .alert-box {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 3px solid #ff4b6e;
+            animation: popup 0.3s ease-out;
+        }
+
+        @keyframes popup {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .alert-icon {
+            font-size: 3rem;
+            color: #ff4b6e;
+            margin-bottom: 20px;
+        }
+
+        .alert-message {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .alert-btn {
+            background-color: #ff4b6e;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .alert-btn:hover {
+            background-color: #ff2a52;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2.8rem;
+            }
+            
+            .input-container {
+                flex-direction: column;
+            }
+            
+            .input-container button {
+                padding: 15px;
+            }
+            
+            .message-box {
+                padding: 20px;
+            }
+            
+            .greeting {
+                font-size: 2rem;
+            }
+            
+            .message-content {
+                font-size: 1.1rem;
+            }
+            
+            .alert-box {
+                padding: 20px;
+            }
+            
+            .alert-message {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+  <audio id="bgMusic" loop muted>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+    <div class="container">
+        <div class="header">
+            <h1>ini isii hatii kuuu untukkk pacarrr kuuu<i class="fas fa-heart heart-icon"></i></h1>
+            <p>Ungkapkan perasaanku untuk muu</p>
+        </div>
+        
+        <div class="input-section">
+            <label for="partnerName"><i class="fas fa-user-heart"></i> Siapa nama mu?</label>
+            <div class="input-container">
+                <input type="text" id="partnerName" placeholder="Ketik disini nama mu...">
+                <button id="startBtn">
+                    <i class="fas fa-play-circle"></i> Ketukk sinii syngg
+                </button>
+            </div>
+        </div>
+        
+        <div class="message-section" id="messageSection">
+            <div class="message-box">
+                <div class="floating-hearts" id="floatingHearts"></div>
+                
+                <h2 class="greeting" id="greeting"></h2>
+                
+                <div class="message-content" id="messageContent">
+                </div>
+                
+                <div class="signature" id="signature"></div>
+            </div>
+            
+            <div class="controls">
+                <button class="play-btn" id="playBtn">
+                    <i class="fas fa-play"></i> Ketukk sini untuk baca Pesan darii kuu
+                </button>
+                <button class="reset-btn" id="resetBtn">
+                    <i class="fas fa-redo"></i> Ulangi
+                </button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Dibuat dengan <i class="fas fa-heart" style="color:#ff6b8b;"></i> untuk orang spesial | KAYLAA AZZAHIRAA</p>
+        </div>
+    </div>
+
+    <div class="custom-alert" id="customAlert">
+        <div class="alert-box">
+            <div class="alert-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <div class="alert-message" id="alertMessage"></div>
+            <button class="alert-btn" id="alertOkBtn">OK</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const partnerNameInput = document.getElementById('partnerName');
+            const startBtn = document.getElementById('startBtn');
+            const messageSection = document.getElementById('messageSection');
+            const greeting = document.getElementById('greeting');
+            const messageContent = document.getElementById('messageContent');
+            const signature = document.getElementById('signature');
+            const playBtn = document.getElementById('playBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const floatingHearts = document.getElementById('floatingHearts');
+            const customAlert = document.getElementById('customAlert');
+            const alertMessage = document.getElementById('alertMessage');
+            const alertOkBtn = document.getElementById('alertOkBtn');
+            
+            const allowedNames = ["kayla", "KAYLA", "KAYLA AZZAHIRA", "kayla azzahira"];
+            
+            function isValidName(name) {
+                return allowedNames.includes(name.trim());
+            }
+            
+            function showAlert(message) {
+                alertMessage.textContent = message;
+                customAlert.style.display = 'flex';
+            }
+            
+            function hideAlert() {
+                customAlert.style.display = 'none';
+                partnerNameInput.focus();
+                partnerNameInput.select();
+            }
+            
+            const messages = [
+                { text: "Aku punya sesuatu yang sangat spesial untukmu...", type: "normal", delay: 1 },
+                { text: "Jika cinta adalah bahasa pemrograman,", type: "normal", delay: 1.5 },
+                { text: "maka kamu adalah syntax yang paling indah dalam hidupku.", type: "normal", delay: 1.5 },
+                { text: "", type: "normal", delay: 1 },
+                { text: "Seperti kode Python yang elegan:", type: "normal", delay: 1.5 },
+                { text: "while True:", type: "code", delay: 1.5 },
+                { text: "    love_you()", type: "code", delay: 1.5 },
+                { text: "", type: "normal", delay: 1 },
+                { text: "Dalam setiap baris kode yang kutulis,", type: "normal", delay: 1.5 },
+                { text: "selalu ada variabel 'kamu' yang tak tergantikan.", type: "normal", delay: 1.5 },
+                { text: "", type: "normal", delay: 1 },
+                { text: "Jika hidupku adalah program Python,", type: "normal", delay: 1.5 },
+                { text: "maka kamu adalah exception handler-ku,", type: "normal", delay: 1.5 },
+                { text: "yang selalu menangkap setiap kesedihanku", type: "normal", delay: 1.5 },
+                { text: "dan mengubahnya menjadi kebahagiaan.", type: "normal", delay: 1.5 },
+                { text: "", type: "normal", delay: 1 },
+                { text: "Kamu adalah library terbaik dalam hidupku,", type: "normal", delay: 1.5 },
+                { text: "yang membuat segalanya menjadi lebih mudah", type: "normal", delay: 1.5 },
+                { text: "dan penuh makna.", type: "normal", delay: 1.5 },
+                { text: "", type: "normal", delay: 1 },
+                { text: "Karena bersamamu,", type: "normal", delay: 1.5 },
+                { text: "setiap hari seperti infinite loop kebahagiaan,", type: "normal", delay: 1.5 },
+                { text: "yang tak pernah ingin ku-break atau ku-continue.", type: "normal", delay: 1.5 },
+                { text: "", type: "normal", delay: 1 },
+                { text: "Aku bersyukur setiap kali bisa 'import' kebahagiaan", type: "normal", delay: 1.5 },
+                { text: "dari directory hatimu.", type: "normal", delay: 1.5 },
+                { text: "", type: "normal", delay: 1 },
+                { text: "I love you more SAYANGG KUUUU  💕", type: "heart", delay: 2 }
+            ];
+            
+            const pythonCode = `
+<span class="keyword">def</span> <span class="function">cinta_abadi</span>(kamu):
+    <span class="keyword">while</span> <span class="keyword">True</span>:
+        <span class="keyword">try</span>:
+            kebahagiaan = kamu.bawa()
+            <span class="keyword">return</span> kebahagiaan
+        <span class="keyword">except</span> Kesedihan <span class="keyword">as</span> e:
+            <span class="function">pelukan</span>(kamu).sembuhkan(e)
+    
+    <span class="comment"># Kamu adalah program terindah dalam hidupku</span>
+    <span class="keyword">return</span> <span class="string">"Aku mencintaimu selamanya"</span>`;
+            
+            let isPlaying = false;
+            let currentMessageIndex = 0;
+            let partnerName = "";
+            
+            function createFloatingHearts() {
+                floatingHearts.innerHTML = "";
+                for (let i = 0; i < 15; i++) {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.innerHTML = '<i class="fas fa-heart"></i>';
+                    heart.style.left = `${Math.random() * 100}%`;
+                    heart.style.animationDelay = `${Math.random() * 5}s`;
+                    heart.style.fontSize = `${Math.random() * 1 + 1}rem`;
+                    floatingHearts.appendChild(heart);
+                }
+            }
+            
+            function startMessage() {
+              const music = document.getElementById('bgMusic');
+              music.muted = false;
+              music.play().catch(() => {});
+              
+              partnerName = partnerNameInput.value.trim();
+                
+                if (!partnerName) {
+                    showAlert("Masukkan nama mu duluu!");
+                    return;
+                }
+                
+                if (!isValidName(partnerName)) {
+                    showAlert("ITU BUKAN NAMAMU! KAU SAPA?!\nIni khusus untuk pacar kesayangannnn ku, Kayla Azzahira.");
+                    return;
+                }
+                
+                messageSection.style.display = 'block';
+                
+                greeting.textContent = `Halo ${partnerName}...`;
+                greeting.style.opacity = '1';
+                greeting.style.transform = 'translateY(0)';
+                
+                messageContent.innerHTML = '';
+                signature.innerHTML = '';
+                
+                currentMessageIndex = 0;
+                
+                createFloatingHearts();
+                
+                const codeElement = document.createElement('div');
+                codeElement.className = 'python-code';
+                codeElement.innerHTML = pythonCode;
+                messageContent.appendChild(codeElement);
+                
+                setTimeout(() => {
+                    displayNextMessage();
+                }, 2000);
+            }
+            
+            function displayNextMessage() {
+                if (currentMessageIndex >= messages.length) {
+                  
+                    setTimeout(() => {
+                        signature.textContent = `~ Untuk ${partnerName}, dari seseorang yang sangat menyayangimu ~`;
+                        signature.style.opacity = '1';
+                        
+                        setTimeout(() => {
+                            const extraMessage = document.createElement('div');
+                            extraMessage.className = 'message-line heart';
+                            extraMessage.innerHTML = '<i class="fas fa-heart"></i> Semoga hari-harimu selalu penuh cinta dan kebahagiaan! <i class="fas fa-heart"></i>';
+                            extraMessage.style.opacity = '0';
+                            extraMessage.style.transform = 'translateY(20px)';
+                            messageContent.appendChild(extraMessage);
+                            
+                            setTimeout(() => {
+                                extraMessage.style.opacity = '1';
+                                extraMessage.style.transform = 'translateY(0)';
+                            }, 300);
+                        }, 1000);
+                    }, 1000);
+                    return;
+                }
+                
+                const message = messages[currentMessageIndex];
+                
+                const messageLine = document.createElement('div');
+                messageLine.className = `message-line ${message.type}`;
+                messageLine.textContent = message.text;
+                
+                messageContent.appendChild(messageLine);
+                
+                setTimeout(() => {
+                    messageLine.style.opacity = '1';
+                    messageLine.style.transform = 'translateY(0)';
+                }, 100);
+                
+                currentMessageIndex++;
+                
+                if (isPlaying) {
+                    setTimeout(() => {
+                        displayNextMessage();
+                    }, message.delay * 1000);
+                }
+            }
+            
+            function togglePlayMessage() {
+                if (!partnerName) {
+                    showAlert("Masukkan nama dan mulai pesan terlebih dahulu!");
+                    return;
+                }
+                
+                isPlaying = !isPlaying;
+                
+                if (isPlaying) {
+                    playBtn.innerHTML = '<i class="fas fa-pause"></i> Jeda';
+                    playBtn.style.backgroundColor = '#f44336';
+                    
+                    if (currentMessageIndex === 0) {
+                        displayNextMessage();
+                    } else {
+                        displayNextMessage();
+                    }
+                } else {
+                    playBtn.innerHTML = '<i class="fas fa-play"></i> Lanjutkan';
+                    playBtn.style.backgroundColor = '#4CAF50';
+                }
+            }
+            
+            function resetMessage() {
+                isPlaying = false;
+                currentMessageIndex = 0;
+                playBtn.innerHTML = '<i class="fas fa-play"></i> Putar Pesan';
+                playBtn.style.backgroundColor = '#4CAF50';
+                
+                messageContent.innerHTML = '';
+                signature.innerHTML = '';
+                signature.style.opacity = '0';
+                
+                const codeElement = document.createElement('div');
+                codeElement.className = 'python-code';
+                codeElement.innerHTML = pythonCode;
+                messageContent.appendChild(codeElement);
+                
+                greeting.textContent = `Halo ${partnerName}...`;
+                
+                createFloatingHearts();
+            }
+            
+            startBtn.addEventListener('click', startMessage);
+            partnerNameInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    startMessage();
+                }
+            });
+            playBtn.addEventListener('click', togglePlayMessage);
+            resetBtn.addEventListener('click', resetMessage);
+            alertOkBtn.addEventListener('click', hideAlert);
+            
+            customAlert.addEventListener('click', function(e) {
+                if (e.target === customAlert) {
+                    hideAlert();
+                }
+            });
+            
+            createFloatingHearts();
+        });
+    </script>
+</body>
+</html>
